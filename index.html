@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Merced trip, Dec 20–22</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F3F0EA;
+  --card: #FFFFFF;
+  --field: #FAF8F4;
+  --ink: #17282E;
+  --muted: #55656A;
+  --line: #DDD8CE;
+  --line-strong: #8C9A9D;
+  --reed: #3E6B3A;
+  --reed-bg: #E4EFDC;
+  --on-reed: #FFFFFF;
+  --water: #1D5A6E;
+  --dawn: #B34A2F;
+  --dawn-bg: #FBEAE2;
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0F1A1E; --card: #16262C; --field: #1B2C32; --ink: #E6EEF0; --muted: #9FB1B6;
+    --line: #27393F; --line-strong: #5F777E; --reed: #8DBB78; --reed-bg: #1D3322; --on-reed: #0E1A1E;
+    --water: #8CC3D6; --dawn: #F0A087; --dawn-bg: #33231F;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0F1A1E; --card: #16262C; --field: #1B2C32; --ink: #E6EEF0; --muted: #9FB1B6;
+  --line: #27393F; --line-strong: #5F777E; --reed: #8DBB78; --reed-bg: #1D3322; --on-reed: #0E1A1E;
+  --water: #8CC3D6; --dawn: #F0A087; --dawn-bg: #33231F;
+  color-scheme: dark;
+}
+html { scroll-padding-top: env(safe-area-inset-top, 0px); -webkit-text-size-adjust: 100%; }
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  font-size: 16px; line-height: 1.55;
+}
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+svg.i { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto; }
+h1, h2, h3, h4 { font-family: Spectral, Georgia, serif; font-weight: 600; margin: 0; }
+a { color: var(--water); }
+.wrap { max-width: 640px; margin: 0 auto; padding: 0 16px 128px; }
+.small { font-size: 14px; color: var(--muted); }
+
+/* hero */
+.hero { position: relative; height: 310px; overflow: hidden; color: #fff; border-radius: 0 0 28px 28px; background: #1F3650; }
+.hero-art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hero-text { position: absolute; left: 0; right: 0; top: 0; padding: 26px 0 70px; background: linear-gradient(to bottom, rgba(12, 26, 38, .72), rgba(12, 26, 38, 0)); }
+.hero-text .in { max-width: 640px; margin: 0 auto; padding: 0 20px; }
+.kicker { margin: 0 0 4px; font-size: 13px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
+.hero h1 { font-size: 40px; line-height: 1.05; letter-spacing: -0.015em; }
+
+/* route + facts */
+.tagline { margin: 20px 0 0; font-family: Spectral, Georgia, serif; font-size: 21px; line-height: 1.35; max-width: 24em; }
+.lede { margin: 14px 0 0; color: var(--muted); max-width: 34em; }
+.keep { display: flex; gap: 12px; align-items: flex-start; margin: 16px 0 0; padding: 12px 14px; background: var(--dawn-bg); border-radius: 16px; max-width: 34em; }
+.keep svg { font-size: 22px; color: var(--dawn); margin-top: 2px; }
+.keep p { margin: 0; }
+.keep b { display: block; }
+
+h2.sec { font-size: 28px; line-height: 1.15; margin: 40px 0 0; letter-spacing: -0.01em; }
+
+/* stay */
+.stay { margin-top: 14px; padding: 18px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 20px; }
+.stay-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.stay .place { margin: 0; font-family: Spectral, Georgia, serif; font-size: 21px; font-weight: 600; line-height: 1.25; }
+.tag { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; }
+.tag.tent { background: var(--dawn-bg); color: var(--dawn); }
+.tag.openmark { background: var(--dawn-bg); color: var(--dawn); }
+.price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin: 14px 0 0; }
+.price b { font-family: Spectral, Georgia, serif; font-size: 34px; font-weight: 600; line-height: 1; }
+.price span { color: var(--muted); }
+.kv { margin: 12px 0 0; }
+.kvr { display: flex; gap: 16px; padding: 3px 0; }
+.kv dt { flex: 0 0 86px; color: var(--muted); }
+.kv dd { flex: 1; min-width: 0; margin: 0; }
+.tbc { color: var(--muted); font-style: italic; }
+.chips { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 8px; }
+.chips li { padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--field); font-size: 14px; }
+.stay .small { margin: 12px 0 0; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px; border: 2px solid var(--ink); border-radius: 24px; background: var(--ink); color: var(--bg); font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; text-decoration: none; }
+.btn.alt { background: transparent; color: var(--ink); border-color: var(--line-strong); font-weight: 400; }
+.stay .btn { margin-top: 14px; }
+
+/* days */
+.day { margin-top: 20px; padding: 18px 16px 6px; background: var(--card); border: 1px solid var(--line); border-radius: 22px; }
+.dayhead { display: flex; align-items: center; gap: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.date { width: 58px; text-align: center; line-height: 1; flex: 0 0 auto; }
+.date b { display: block; font-family: Spectral, Georgia, serif; font-size: 44px; font-weight: 600; letter-spacing: -0.02em; }
+.date span { display: block; margin-top: 2px; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.dayhead h3 { font-size: 23px; line-height: 1.2; }
+.dayhead p { margin: 2px 0 0; }
+.tl { list-style: none; margin: 0; padding: 6px 0 0; }
+.ev { position: relative; display: flex; align-items: flex-start; gap: 14px; padding: 14px 0 16px; }
+.ev .body { flex: 1; min-width: 0; }
+.ev::before { content: ""; position: absolute; left: 19px; top: 56px; bottom: -14px; width: 2px; background: var(--line); }
+.ev:last-child::before { display: none; }
+.node { flex: 0 0 40px; width: 40px; height: 40px; border-radius: 50%; background: var(--ink); color: var(--bg); display: flex; align-items: center; justify-content: center; font-size: 20px; position: relative; z-index: 1; }
+.ev.open .node { background: var(--card); color: var(--dawn); border: 2px dashed var(--dawn); }
+.ev .time { font-size: 13px; font-weight: 700; letter-spacing: .04em; color: var(--muted); }
+.ev h4 { font-size: 21px; line-height: 1.25; margin-top: 1px; }
+.ev .body > p { margin: 5px 0 0; max-width: 34em; }
+.drive { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; padding: 3px 10px; border-radius: 999px; background: var(--field); border: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.maplink { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; font-size: 15px; font-weight: 700; color: var(--water); text-decoration: none; }
+.maplink span { text-decoration: underline; text-underline-offset: 3px; }
+
+/* open slots */
+.slot-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.count { font-size: 13px; color: var(--reed); font-weight: 700; }
+.note { margin: 6px 0 0; max-width: 34em; color: var(--muted); font-size: 15px; }
+.opts { list-style: none; margin: 12px 0 0; padding: 0; }
+.optcard { margin-bottom: 10px; border: 2px solid var(--line); border-radius: 16px; background: var(--field); padding: 12px 12px 6px; transition: border-color .15s ease, background .15s ease; }
+.optcard.on { border-color: var(--reed); background: var(--reed-bg); }
+.opt { display: flex; gap: 12px; cursor: pointer; align-items: flex-start; padding-bottom: 4px; }
+.optbody { flex: 1; min-width: 0; }
+.opt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.box { flex: 0 0 30px; width: 30px; height: 30px; border: 2px solid var(--line-strong); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: transparent; font-size: 18px; margin-top: 1px; background: var(--card); }
+.opt input:checked + .box { background: var(--reed); border-color: var(--reed); color: var(--on-reed); }
+.opt input:focus-visible + .box { outline: 3px solid var(--water); outline-offset: 2px; }
+.optbody .t { display: block; font-family: Spectral, Georgia, serif; font-weight: 600; font-size: 19px; line-height: 1.3; }
+.optbody .d { display: block; margin-top: 3px; font-size: 15px; max-width: 32em; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.pill { display: inline-flex; align-items: center; gap: 5px; padding: 2px 10px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.optcard .maplink { margin-left: 42px; }
+.subhead { font-size: 20px; line-height: 1.25; margin: 22px 0 0; }
+.optcard.off { opacity: .55; }
+.optcard.off .opt { cursor: not-allowed; }
+.heads { margin: 8px 0 0; font-size: 14px; color: var(--muted); font-style: italic; }
+.foodsec .count { font-size: 15px; }
+.other { margin-top: 14px; padding: 12px; border: 2px dashed var(--line-strong); border-radius: 16px; }
+.other label { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-weight: 700; }
+input[type="text"] { width: 100%; min-height: 48px; padding: 0 14px; border: 2px solid var(--line-strong); border-radius: 12px; background: var(--card); color: var(--ink); font: inherit; font-size: 16px; }
+input[type="text"]::placeholder { color: var(--muted); }
+
+/* notes + send */
+.notes { list-style: none; margin: 14px 0 0; padding: 0; }
+.notes li { margin-bottom: 10px; }
+.notes li { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+.notes .ic { flex: 0 0 32px; width: 32px; height: 32px; border-radius: 50%; background: var(--dawn-bg); color: var(--dawn); display: flex; align-items: center; justify-content: center; font-size: 17px; }
+.send { margin-top: 14px; padding: 18px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 22px; }
+label.f { display: block; margin: 14px 0 6px; font-weight: 700; }
+label.f:first-child { margin-top: 0; }
+textarea { width: 100%; min-height: 200px; padding: 12px 14px; border: 2px solid var(--line-strong); border-radius: 12px; background: var(--field); color: var(--ink); font: inherit; font-size: 16px; line-height: 1.5; resize: vertical; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.status { min-height: 1.5em; margin: 8px 0 0; color: var(--reed); font-weight: 700; }
+
+.bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px)); background: var(--card); border-top: 1px solid var(--line); }
+.bar-in { max-width: 640px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.bar-in .n { font-weight: 700; }
+:focus-visible { outline: 3px solid var(--water); outline-offset: 2px; }
+@media (min-width: 560px) {
+  .hero { height: 360px; }
+  .hero h1 { font-size: 52px; }
+}
+@media (prefers-reduced-motion: reduce) { .optcard { transition: none; } }
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M4 16v-3.2L6.2 7h11.6L20 12.8V16"/><path d="M3 16h18"/><path d="M5 16v2.5h3V16M16 16v2.5h3V16"/><path d="M6.5 12.5h11"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.2 2"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12.2V4.5h7.7L20 13.3 13.3 20z"/><circle cx="8" cy="9" r="1.2"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.4"/></symbol>
+  <symbol id="i-bino" viewBox="0 0 24 24"><circle cx="6.8" cy="16" r="3.8"/><circle cx="17.2" cy="16" r="3.8"/><path d="M6.8 12.2V5.5h3.2v6M17.2 12.2V5.5H14v6M10 9h4"/></symbol>
+  <symbol id="i-fork" viewBox="0 0 24 24"><path d="M7 3v6.5a2.2 2.2 0 0 0 2.2 2.2H9.5V21M12 3v6.5M7 7h5"/><path d="M17.5 3c-2.2 2-3 5-3 8h3v10"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11.5L12 4l8.5 7.5"/><path d="M6 10v10h12V10"/><path d="M10 20v-5.5h4V20"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="12" r="4.2"/><path d="M12.2 12H21M18 12v3.2M21 12v2.2"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.5 5.4 5.9.7-4.4 4 1.2 5.8-5.2-2.9-5.2 2.9 1.2-5.8-4.4-4 5.9-.7z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke-width="3"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20l1-4.2L16.2 4.6l3.2 3.2L8.2 19z"/><path d="M14.2 6.6l3.2 3.2"/></symbol>
+  <symbol id="i-fog" viewBox="0 0 24 24"><path d="M4 9h11M3 13h18M6 17h12"/><circle cx="17" cy="7" r="2.2"/></symbol>
+  <symbol id="i-coat" viewBox="0 0 24 24"><path d="M9 4l3 3 3-3 4 3-1.5 4H17v9H7v-9H6.5L5 7z"/><path d="M12 7v13"/></symbol>
+  <symbol id="i-snack" viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7z"/><path d="M8 8c0-2.5 1.8-4 4-4s4 1.5 4 4"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.2-2.8 7.6-7 9.5-4.2-1.9-7-5.3-7-9.5V6z"/><path d="M9 12l2.2 2.2L15 10"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2.4l2.1 10.5h10.2l2-7.5H6.3"/><circle cx="9.5" cy="19" r="1.3"/><circle cx="17" cy="19" r="1.3"/></symbol>
+  <symbol id="i-coffee" viewBox="0 0 24 24"><path d="M5 9h11v5.5a4.5 4.5 0 0 1-4.5 4.5h-2A4.5 4.5 0 0 1 5 14.5z"/><path d="M16 10h1.4a2.6 2.6 0 0 1 0 5.2H16M8 3.5v2.5M12 3.5v2.5"/></symbol>
+  <symbol id="i-fuel" viewBox="0 0 24 24"><path d="M5 20V5.5A1.5 1.5 0 0 1 6.5 4h6A1.5 1.5 0 0 1 14 5.5V20M4 20h11"/><path d="M14 9h2.2c1 0 1.8.8 1.8 1.8V16a1.5 1.5 0 0 0 3 0V9l-3-3"/><path d="M7.5 8h4"/></symbol>
+</svg>
+
+<header class="hero">
+<svg class="hero-art" viewBox="0 0 640 340" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of sandhill cranes standing in shallow water at sunrise" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1F3650"/>
+      <stop offset=".42" stop-color="#4E6C88"/>
+      <stop offset=".78" stop-color="#E3A57C"/>
+      <stop offset="1" stop-color="#F6D5A2"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#FFE2A8" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#FFE2A8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E2A783"/>
+      <stop offset=".25" stop-color="#7E8296"/>
+      <stop offset="1" stop-color="#1B3345"/>
+    </linearGradient>
+    <linearGradient id="fog" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF3DE" stop-opacity="0"/>
+      <stop offset=".6" stop-color="#FFF3DE" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#FFF3DE" stop-opacity="0"/>
+    </linearGradient>
+    <symbol id="crane" viewBox="0 0 52 80">
+      <path d="M8 44C10 34 26 30 36 36C40 38 40 44 36 47C28 53 12 54 8 44Z" fill="#192A34"/>
+      <path d="M9 43L1 51L12 49Z" fill="#192A34"/>
+      <path d="M35 36C42 32 42 20 38 12" fill="none" stroke="#192A34" stroke-width="3.4" stroke-linecap="round"/>
+      <circle cx="38" cy="11" r="3.3" fill="#192A34"/>
+      <path d="M40.6 10.4L51 12.6L40.6 13Z" fill="#192A34"/>
+      <circle cx="38.7" cy="9.3" r="1.5" fill="#C8402F"/>
+      <path d="M20 51L19 79M27 50L28 79" stroke="#192A34" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+    </symbol>
+    <symbol id="fly" viewBox="0 0 60 24">
+      <path d="M2 15C12 1 22 6 30 15C38 6 48 1 58 15" fill="none" stroke="#192A34" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </defs>
+  <rect width="640" height="200" fill="url(#sky)"/>
+  <circle cx="392" cy="176" r="150" fill="url(#glow)"/>
+  <circle cx="392" cy="178" r="30" fill="#FCE5B4"/>
+  <path d="M-10 200 L-10 186.7 C4.8 180.7 4.8 179.5 19.6 185.5 C34.8 179.5 34.8 177.3 50.1 183.3 C61.5 177.3 61.5 182.7 73.0 188.7 C89.9 182.7 89.9 180.5 106.7 186.5 C119.4 180.5 119.4 174.0 132.0 180.0 C146.3 174.0 146.3 175.4 160.6 181.4 C174.9 175.4 174.9 177.2 189.2 183.2 C201.3 177.2 201.3 177.2 213.4 183.2 C230.4 177.2 230.4 178.2 247.5 184.2 C263.7 178.2 263.7 176.9 279.9 182.9 C291.3 176.9 291.3 176.1 302.8 182.1 C317.9 176.1 317.9 180.1 333.1 186.1 C344.3 180.1 344.3 175.2 355.5 181.2 C369.8 175.2 369.8 176.5 384.1 182.5 C401.3 176.5 401.3 176.5 418.4 182.5 C435.9 176.5 435.9 179.3 453.3 185.3 C469.9 179.3 469.9 178.9 486.5 184.9 C504.1 178.9 504.1 175.1 521.6 181.1 C533.3 175.1 533.3 181.6 545.0 187.6 C557.5 181.6 557.5 174.3 570.0 180.3 C584.1 174.3 584.1 177.3 598.1 183.3 C611.2 177.3 611.2 178.3 624.3 184.3 L650 200 Z" fill="#5E6F82" opacity=".55"/>
+  <rect y="166" width="640" height="34" fill="url(#fog)"/>
+  <path d="M-10 202 L-10 191.7 C3.8 185.7 3.8 186.3 17.5 192.3 C29.8 186.3 29.8 186.5 42.0 192.5 C51.5 186.5 51.5 181.0 61.0 187.0 C70.2 181.0 70.2 183.2 79.5 189.2 C90.2 183.2 90.2 184.3 101.0 190.3 C112.0 184.3 112.0 185.9 122.9 191.9 C135.9 185.9 135.9 186.5 148.9 192.5 C158.3 186.5 158.3 186.9 167.7 192.9 C177.3 186.9 177.3 184.6 186.9 190.6 C200.3 184.6 200.3 184.8 213.7 190.8 C222.4 184.8 222.4 185.5 231.1 191.5 C245.1 185.5 245.1 186.7 259.0 192.7 C270.7 186.7 270.7 184.8 282.4 190.8 C294.4 184.8 294.4 185.0 306.4 191.0 C318.5 185.0 318.5 184.0 330.7 190.0 C342.6 184.0 342.6 181.6 354.5 187.6 C366.0 181.6 366.0 186.2 377.4 192.2 C385.8 186.2 385.8 181.3 394.2 187.3 C405.2 181.3 405.2 185.9 416.1 191.9 C429.8 185.9 429.8 183.5 443.4 189.5 C455.8 183.5 455.8 181.7 468.2 187.7 C477.9 181.7 477.9 184.9 487.6 190.9 C500.9 184.9 500.9 186.2 514.1 192.2 C526.7 186.2 526.7 186.5 539.3 192.5 C551.5 186.5 551.5 182.8 563.6 188.8 C577.3 182.8 577.3 181.9 591.0 187.9 C602.0 181.9 602.0 185.9 613.0 191.9 C621.9 185.9 621.9 183.9 630.8 189.9 L650 202 Z" fill="#26434E"/>
+  <rect y="198" width="640" height="142" fill="url(#water)"/>
+  <ellipse cx="392" cy="206" rx="36" ry="3" fill="#FCE5B4" opacity=".55"/>
+  <ellipse cx="392" cy="216" rx="30" ry="2.6" fill="#FCE5B4" opacity=".42"/>
+  <ellipse cx="392" cy="228" rx="23" ry="2.3" fill="#FCE5B4" opacity=".3"/>
+  <ellipse cx="392" cy="242" rx="15" ry="2" fill="#FCE5B4" opacity=".2"/>
+  <g stroke="#FFFFFF" stroke-width="1" opacity=".1" stroke-linecap="round">
+    <path d="M30 262h70M140 276h90M300 266h60M420 284h100M540 268h80M60 296h110M250 300h90"/>
+  </g>
+  <use href="#fly" x="140" y="128" width="46" height="18.4"/><use href="#fly" x="214" y="152" width="32" height="12.8"/><use href="#fly" x="300" y="120" width="40" height="16.0"/><use href="#fly" x="336" y="154" width="28" height="11.2"/><use href="#fly" x="470" y="134" width="44" height="17.6"/><use href="#fly" x="522" y="160" width="30" height="12.0"/><use href="#fly" x="578" y="124" width="38" height="15.2"/>
+  <use href="#crane" x="86" y="172.0" width="36.4" height="56"/><g transform="translate(0,456) scale(1,-1)" opacity=".16"><use href="#crane" x="86" y="172.0" width="36.4" height="56"/></g><g transform="translate(160.5,0) scale(-1,1)"><use href="#crane" x="0" y="172.0" width="32.5" height="50"/></g><g transform="translate(0,444) scale(1,-1)" opacity=".16"><g transform="translate(160.5,0) scale(-1,1)"><use href="#crane" x="0" y="172.0" width="32.5" height="50"/></g></g><use href="#crane" x="176" y="168.0" width="45.5" height="70"/><g transform="translate(0,476) scale(1,-1)" opacity=".16"><use href="#crane" x="176" y="168.0" width="45.5" height="70"/></g><g transform="translate(261.1,0) scale(-1,1)"><use href="#crane" x="0" y="172.0" width="35.1" height="54"/></g><g transform="translate(0,452) scale(1,-1)" opacity=".16"><g transform="translate(261.1,0) scale(-1,1)"><use href="#crane" x="0" y="172.0" width="35.1" height="54"/></g></g><use href="#crane" x="268" y="164.0" width="49.4" height="76"/><g transform="translate(0,480) scale(1,-1)" opacity=".16"><use href="#crane" x="268" y="164.0" width="49.4" height="76"/></g><g transform="translate(355.7,0) scale(-1,1)"><use href="#crane" x="0" y="172.0" width="37.7" height="58"/></g><g transform="translate(0,460) scale(1,-1)" opacity=".16"><g transform="translate(355.7,0) scale(-1,1)"><use href="#crane" x="0" y="172.0" width="37.7" height="58"/></g></g><use href="#crane" x="428" y="172.0" width="39.0" height="60"/><g transform="translate(0,464) scale(1,-1)" opacity=".16"><use href="#crane" x="428" y="172.0" width="39.0" height="60"/></g><g transform="translate(524.7,0) scale(-1,1)"><use href="#crane" x="0" y="166.0" width="50.7" height="78"/></g><g transform="translate(0,488) scale(1,-1)" opacity=".16"><g transform="translate(524.7,0) scale(-1,1)"><use href="#crane" x="0" y="166.0" width="50.7" height="78"/></g></g><use href="#crane" x="522" y="174.0" width="35.1" height="54"/><g transform="translate(0,456) scale(1,-1)" opacity=".16"><use href="#crane" x="522" y="174.0" width="35.1" height="54"/></g><g transform="translate(611.5,0) scale(-1,1)"><use href="#crane" x="0" y="170.0" width="45.5" height="70"/></g><g transform="translate(0,480) scale(1,-1)" opacity=".16"><g transform="translate(611.5,0) scale(-1,1)"><use href="#crane" x="0" y="170.0" width="45.5" height="70"/></g></g><use href="#crane" x="610" y="174.0" width="33.8" height="52"/><g transform="translate(0,452) scale(1,-1)" opacity=".16"><use href="#crane" x="610" y="174.0" width="33.8" height="52"/></g>
+</svg>
+  <div class="hero-text"><div class="in">
+    <p class="kicker">Dec 20 to 22, 2026</p>
+    <h1>Merced trip</h1>
+  </div></div>
+</header>
+
+<div class="wrap" id="plan">
+  <p class="tagline">A dawn with the sandhill cranes, a morning with the elk, and a lot of good food in between.</p>
+  <p class="lede">The big stops are set. Solid circles are the plan, dashed circles are open slots. Tick whatever sounds good in each open slot, or write your own idea, then send me your picks.</p>
+  <div class="keep"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><p><b>Please save this link.</b>The final itinerary will be updated at this same link once everything is confirmed.</p></div>
+
+
+  <h2 class="sec">Where we’re staying</h2>
+  <section class="stay" aria-label="Where we’re staying">
+    <div class="stay-top">
+      <p class="place">Private Suite w/Playground &amp; Kitchen on 1 acre lot</p>
+      <span class="tag tent">Tentative</span>
+    </div>
+    <p class="small" style="margin:4px 0 0">An entire home in Merced</p>
+    <p class="price"><b>$241</b><span>for 2 nights, 4 guests, as shown by Airbnb</span></p>
+    <p class="small" style="margin:4px 0 0">About $60 each for 4 people. The final total is shown when booking.</p>
+    <dl class="kv">
+      <div class="kvr"><dt>Check-in</dt><dd>After 3:00 pm, self check-in</dd></div>
+      <div class="kvr"><dt>Check-out</dt><dd>Before 11:00 am. We plan to leave around 7:45 am on Tuesday</dd></div>
+      <div class="kvr"><dt>Address</dt><dd class="tbc">Sent once it is booked</dd></div>
+    </dl>
+    <ul class="chips">
+      <li>Full kitchen</li><li>Free parking</li><li>Wi-Fi</li><li>Air conditioning</li><li>Pool</li><li>Swing set and trampoline</li><li>1 bathroom</li><li>Sleeps up to 6</li>
+    </ul>
+    <p class="small">Not booked yet, with free cancellation before Dec 15.</p>
+    <a class="btn" href="https://www.airbnb.com/rooms/1771488524049658874?adults=4&amp;check_in=2026-12-20&amp;check_out=2026-12-22&amp;guests=4" target="_blank" rel="noopener noreferrer">View the listing</a>
+  </section>
+
+  <h2 class="sec">The plan</h2>
+  <p class="small" style="margin:6px 0 0">Drive times are estimates from central Merced and may shift a little once the Airbnb is booked. Sunrise is about 7:05 am and sunset about 4:50 pm. Tick as many as you like in the open slots. Nothing is booked, and hours and prices are the latest we found, so we’ll check before going.</p>
+
+  <section class="day" aria-labelledby="d1">
+    <header class="dayhead"><div class="date"><b>20</b><span>Sun</span></div><div><h3 id="d1">Drive over and settle in</h3><p class="small">Sunday, Dec 20</p></div></header>
+    <ol class="tl">
+      <li class="ev"><span class="node"><svg class="i"><use href="#i-fork"/></svg></span><div class="body"><div class="time">About 11:30 am</div><h4>Lunch at home</h4><p>Eat before we leave at 12:30 pm.</p></div></li>
+      <li class="ev"><span class="node"><svg class="i"><use href="#i-car"/></svg></span><div class="body"><div class="time">12:30 pm</div><h4>Leave Hayward</h4><p>Interstate 580 east, then Highway 99 south.</p><span class="drive"><svg class="i"><use href="#i-car"/></svg>Drive: 2.5 to 3 hours</span></div></li>
+      <li class="ev"><span class="node"><svg class="i"><use href="#i-key"/></svg></span><div class="body"><div class="time">About 3:15 pm</div><h4>Arrive in Merced and check in</h4><p>Check-in opens at 3:00 pm.</p></div></li>
+      <li class="ev open" data-slot-li="sun"></li>
+      <li class="ev"><span class="node"><svg class="i"><use href="#i-cart"/></svg></span><div class="body"><div class="time">Sunday evening, before the shops close</div><h4>Supermarket stop for Monday’s breakfast</h4><p>Something quick for a 5:35 am breakfast, like yogurt, fruit, bagels or instant oatmeal. The Airbnb has a full kitchen and a fridge.</p><a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=grocery+store+Merced+CA" target="_blank" rel="noopener noreferrer"><svg class="i"><use href="#i-pin"/></svg><span>Find a supermarket in Maps</span></a></div></li>
+    </ol>
+  </section>
+
+  <section class="day" aria-labelledby="d2">
+    <header class="dayhead"><div class="date"><b>21</b><span>Mon</span></div><div><h3 id="d2">Cranes at dawn</h3><p class="small">Monday, Dec 21</p></div></header>
+    <ol class="tl">
+      <li class="ev"><span class="node"><svg class="i"><use href="#i-coffee"/></svg></span><div class="body"><div class="time">About 5:35 am</div><h4>Breakfast at the Airbnb</h4><p>From Sunday’s supermarket stop. Keep it quick, since we leave at 6:00 am.</p></div></li>
+      <li class="ev"><span class="node"><svg class="i"><use href="#i-car"/></svg></span><div class="body"><div class="time">6:00 am</div><h4>Leave the Airbnb</h4><p>Dress warm. It will be close to freezing, and hot drinks help.</p><span class="drive"><svg class="i"><use href="#i-car"/></svg>Drive: 30 to 35 minutes</span></div></li>
+      <li class="ev"><span class="node"><svg class="i"><use href="#i-bino"/></svg></span><div class="body"><div class="time">6:35 am to about 10:45 am</div><h4>Birdwatching at Merced National Wildlife Refuge</h4><p>Thousands of sandhill cranes and geese lift off at dawn. After that we drive the 5-mile loop slowly and stop at the viewing platforms. You can watch from the car, and no bird knowledge is needed.</p><a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=Merced+National+Wildlife+Refuge&amp;query_place_id=ChIJ0bGNXLNlkYAREHHZOrDQZZc" target="_blank" rel="noopener noreferrer"><svg class="i"><use href="#i-pin"/></svg><span>Open in Maps</span></a></div></li>
+      <li class="ev"><span class="node"><svg class="i"><use href="#i-fork"/></svg></span><div class="body"><div class="time">About 11:45 am</div><h4>Lunch in Merced</h4></div></li>
+      <li class="ev open" data-slot-li="mon-pm"></li>
+      <li class="ev open" data-slot-li="mon-eve"></li>
+      <li class="ev"><span class="node"><svg class="i"><use href="#i-cart"/></svg></span><div class="body"><div class="time">Monday, before the shops close</div><h4>Supermarket stop for Tuesday’s breakfast</h4><p>Tuesday’s breakfast is at about 7:00 am, then we check out.</p><a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=grocery+store+Merced+CA" target="_blank" rel="noopener noreferrer"><svg class="i"><use href="#i-pin"/></svg><span>Find a supermarket in Maps</span></a></div></li>
+    </ol>
+  </section>
+
+  <section class="day" aria-labelledby="d3">
+    <header class="dayhead"><div class="date"><b>22</b><span>Tue</span></div><div><h3 id="d3">Elk, ducks and the road home</h3><p class="small">Tuesday, Dec 22</p></div></header>
+    <ol class="tl">
+      <li class="ev"><span class="node"><svg class="i"><use href="#i-coffee"/></svg></span><div class="body"><div class="time">About 7:00 am</div><h4>Breakfast at the Airbnb</h4><p>From Monday’s supermarket stop. Then we pack up and check out.</p></div></li>
+      <li class="ev"><span class="node"><svg class="i"><use href="#i-car"/></svg></span><div class="body"><div class="time">About 7:45 am</div><h4>Check out and drive to San Luis National Wildlife Refuge</h4><span class="drive"><svg class="i"><use href="#i-car"/></svg>Drive: about 1 hour 15 minutes</span></div></li>
+      <li class="ev"><span class="node"><svg class="i"><use href="#i-bino"/></svg></span><div class="body"><div class="time">9:00 am to 12:30 pm</div><h4>San Luis National Wildlife Refuge</h4><p>The visitor center first, then the tule elk driving route, where a herd of elk lives behind a fence, and the waterfowl route for ducks and swans.</p><a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=San+Luis+National+Wildlife+Refuge+Visitor+Center+Los+Banos&amp;query_place_id=ChIJpSKNawBxkYARtEKe2yvydWs" target="_blank" rel="noopener noreferrer"><svg class="i"><use href="#i-pin"/></svg><span>Open in Maps</span></a></div></li>
+      <li class="ev"><span class="node"><svg class="i"><use href="#i-fork"/></svg></span><div class="body"><div class="time">12:45 pm</div><h4>Lunch in Los Banos</h4><span class="drive"><svg class="i"><use href="#i-car"/></svg>Drive: about 15 minutes</span></div></li>
+      <li class="ev open" data-slot-li="tue-home"></li>
+      <li class="ev"><span class="node"><svg class="i"><use href="#i-home"/></svg></span><div class="body"><div class="time">About 4:00 pm</div><h4>Home, if we go straight back</h4><p>The Romero Overlook option above adds about 45 minutes.</p></div></li>
+    </ol>
+  </section>
+
+  <h2 class="sec">Where would you like to eat?</h2>
+  <p class="small" style="margin:6px 0 0">Pick up to 3 restaurants you’d like to try. You don’t need to choose which meal, we’ll fit them in where it works. Cooking ourselves and the supermarket deli are extra options, so tick those too if you like. Ratings, prices and review notes come from Google Maps. $ is inexpensive, $$ moderate and $$$ expensive.</p>
+  <section class="foodsec" id="food" aria-label="Where would you like to eat?">
+    <p class="count" id="c-food" style="margin:14px 0 0"></p>
+    <div id="food-groups"></div>
+    <div class="other"><label for="o-food"><svg class="i" aria-hidden="true"><use href="#i-edit"/></svg>Another restaurant or food idea? Tell us</label>
+      <input type="text" class="oin" id="o-food" data-slot="food" placeholder="A restaurant or any idea"></div>
+  </section>
+
+  <h2 class="sec">Good to know</h2>
+  <ul class="notes">
+    <li><span class="ic"><svg class="i"><use href="#i-fog"/></svg></span><span>Fog is common in the Central Valley in winter. If it is thick, we start later.</span></li>
+    <li><span class="ic"><svg class="i"><use href="#i-coat"/></svg></span><span>Bring a warm coat, hat and gloves. Mornings are near freezing.</span></li>
+    <li><span class="ic"><svg class="i"><use href="#i-snack"/></svg></span><span>The refuges have only simple toilets and no food, so bring snacks and water.</span></li>
+    <li><span class="ic"><svg class="i"><use href="#i-shield"/></svg></span><span>Hunting happens on Wednesdays and Saturdays only, so none of our days are affected.</span></li>
+    <li><span class="ic"><svg class="i"><use href="#i-fuel"/></svg></span><span>We will fill the tank before heading to the refuge.</span></li>
+  </ul>
+
+  <h2 class="sec" id="send-h">Send me your picks</h2>
+  <section class="send" id="send">
+    <label class="f" for="name">Your name</label>
+    <input id="name" type="text" autocomplete="name" placeholder="Your name">
+    <label class="f" for="summary">Your picks, ready to paste into a message</label>
+    <textarea id="summary" readonly></textarea>
+    <div class="row">
+      <button class="btn" id="copy" type="button">Copy my picks</button>
+      <button class="btn alt" id="share" type="button" hidden>Share</button>
+      <button class="btn alt" id="clear" type="button">Clear all</button>
+    </div>
+    <p class="status" id="status" role="status"></p>
+  </section>
+</div>
+
+<div class="bar" role="region" aria-label="Your picks">
+  <div class="bar-in">
+    <span class="n" id="barcount"></span>
+    <button class="btn" id="review" type="button">Review and send</button>
+  </div>
+</div>
+
+<script>
+var SLOTS = [
+  { id: "sun", when: "Evening", head: "Sunday evening: what shall we do?", title: "Sunday evening, Dec 20", note: "We should be settled in by about 3:30 pm, with sunset around 4:50 pm.",
+    opts: [
+      { id: "sun-nwr", t: "Merced Refuge at sunset", d: "Cranes and geese fly in to roost at dusk. We stay in the car. We would need to leave the Airbnb by 3:50 pm, so skip it if check-in runs late.", drive: "30 to 35 minutes each way", time: "1 to 1.5 hours", cost: "Free", q: "Merced National Wildlife Refuge", pid: "ChIJ0bGNXLNlkYAREHHZOrDQZZc" },
+      { id: "sun-lake", t: "Lake Yosemite sunset walk", d: "An easy walk beside the lake next to UC Merced. Good if we arrive early. There is an entry fee per car, about $11 according to a recent review.", drive: "20 to 25 minutes", time: "45 to 60 minutes", cost: "About $11 per car", q: "Yosemite Lake Merced CA", pid: "ChIJce6_6bVGkYARA8JTaQDF-eU" },
+      { id: "sun-town", t: "Downtown stroll and dinner", d: "Murals, cafés and local restaurants in the old town center.", drive: "8 to 10 minutes", time: "1.5 to 2 hours", cost: "Dinner", q: "Downtown Merced CA" },
+      { id: "sun-rest", t: "Easy night in", d: "Rest up for the early start tomorrow. The supermarket stop below covers breakfast.", drive: "None", time: "Flexible", cost: "Free", q: "" }
+    ] },
+  { id: "mon-pm", when: "Afternoon", head: "Monday afternoon: what shall we do?", title: "Monday afternoon, Dec 21", note: "After lunch. Heads up: the Courthouse Museum and the Arts Center are closed on Mondays, and the zoo is probably closed too.",
+    opts: [
+      { id: "mon-castle", t: "Castle Air Museum", d: "Big vintage military aircraft, mostly outdoors, in Atwater. Open 9 to 4 daily, last entry 3:15. About $20 for adults, so we’ll check at the door.", drive: "About 20 minutes", time: "1.5 to 2 hours", cost: "About $20 each", q: "Castle Air Museum Atwater CA", pid: "ChIJGbKQjRxrkYARfcBw589LCX0" },
+      { id: "mon-murals", t: "Downtown murals and coffee", d: "A relaxed walk through the center with a coffee stop.", drive: "8 to 10 minutes", time: "1 to 2 hours", cost: "Free", q: "Downtown Merced CA" },
+      { id: "mon-lake", t: "Lake Yosemite", d: "Lakeside walk, or just sit with a drink and watch the water. There is an entry fee per car, about $11 according to a recent review.", drive: "20 to 25 minutes", time: "About 1 hour", cost: "About $11 per car", q: "Yosemite Lake Merced CA", pid: "ChIJce6_6bVGkYARA8JTaQDF-eU" },
+      { id: "mon-fruit", t: "Merced Fruit Barn", d: "Fresh fruit, smoothies, dried fruit and a small animal area. Open 10 am to 5 pm every day, according to Google.", drive: "10 to 20 minutes", time: "30 to 45 minutes", cost: "Snacks", q: "Merced Fruit Barn", pid: "ChIJuQF9D89EkYARDPKUfsey6qU" },
+      { id: "mon-cheese", t: "Hilmar Cheese visitor center", d: "Cheese tasting, a café, and dairy exhibits upstairs. Open 7 am to 6 pm on Mondays, according to Google.", drive: "About 30 minutes", time: "About 1 hour", cost: "Food", q: "Hilmar Cheese Company Visitor Center", pid: "ChIJHTFL2qAJkYARZdrxcdi6h4A" },
+      { id: "mon-nap", t: "Nap at the Airbnb", d: "We will have been up since 5:30 am.", drive: "None", time: "As long as you like", cost: "Free", q: "" }
+    ] },
+  { id: "mon-eve", when: "Evening", head: "Monday evening: what shall we do?", title: "Monday evening, Dec 21", note: "Tuesday check-out is around 7:45 am, so a not-too-late night is a good idea.",
+    opts: [
+      { id: "eve-dinner", t: "Dinner in downtown Merced", d: "Pick a spot together on the day.", drive: "8 to 10 minutes", time: "1 to 1.5 hours", cost: "Dinner", q: "restaurants downtown Merced CA" },
+      { id: "eve-lights", t: "Court of Trees lights in Livingston", d: "A lit-up forest of Christmas trees at Courtyard Plaza on Main Street in downtown Livingston, on display from Dec 4 through Dec 26. Evening hours are not published, so we’ll call the city recreation office, (209) 394-8830, before going.", drive: "30 to 35 minutes each way", time: "About 45 minutes there", cost: "No fee mentioned", q: "Downtown Livingston CA" },
+      { id: "eve-early", t: "Early night", d: "Rest up for the road home.", drive: "None", time: "Flexible", cost: "Free", q: "" }
+    ] },
+  { id: "tue-home", when: "About 1:45 pm", head: "Which way home?", title: "Tuesday afternoon, Dec 22: the way home", note: "After lunch in Los Banos, around 1:45 pm.",
+    opts: [
+      { id: "home-direct", t: "Straight home on I-5 and I-580", d: "The fastest and easiest way in daylight. Home around 4:00 pm.", drive: "2 to 2.25 hours", time: "No extra stop", cost: "None", q: "" },
+      { id: "home-romero", t: "Stop at Romero Overlook, San Luis Reservoir", d: "A big view over the reservoir from Highway 152 at Pacheco Pass, then on through Gilroy to US-101. Home around 4:45 to 5:00 pm. Opening days are unclear, so we’ll call (209) 827-5353 first. We skip it if foggy.", drive: "About 25 to 30 minutes from Los Banos", time: "30 to 40 minutes at the stop", cost: "Free", q: "Romero Overlook Visitors Center Gustine CA", pid: "ChIJGSdpVOePkYARQ3K1EsL0DK0" }
+    ] }
+];
+
+var FOOD = [
+ {
+  "id": "r-jeffs",
+  "kind": "rest",
+  "group": "Filipino",
+  "t": "Jeff’s Cuisine",
+  "area": "Atwater",
+  "cuisine": "Filipino",
+  "price": "$",
+  "rating": "4.7",
+  "n": "266",
+  "d": "Pancit, lumpia, BBQ pork and chicken adobo get high praise. Big portions and a friendly owner. A small shop with a short menu and only a few tables.",
+  "note": "Closed on Sundays. Open 11 am to 7 pm the rest of the week.",
+  "q": "Jeff's Cuisine Atwater CA",
+  "pid": "ChIJe_4bZYhrkYARQ1fCdWuEhSI"
+ },
+ {
+  "id": "r-golden",
+  "kind": "rest",
+  "group": "Chinese",
+  "t": "Golden Bowl",
+  "area": "Merced",
+  "cuisine": "Chinese",
+  "price": "$",
+  "rating": "4.3",
+  "n": "324",
+  "d": "Big portions. A plate is about $15 and can feed two. Cream cheese wontons, fried rice and potstickers are favorites, while the chow mein is hit or miss.",
+  "note": "Open daily, with a break from 2:30 to 4 pm on weekdays.",
+  "q": "Golden Bowl Chinese Restaurant Merced CA",
+  "pid": "ChIJNwVZxbpDkYAR5eyhIV1Bv0o"
+ },
+ {
+  "id": "r-caff",
+  "kind": "rest",
+  "group": "Chinese",
+  "t": "China Caff",
+  "area": "Merced",
+  "cuisine": "Chinese",
+  "price": "$",
+  "rating": "4.2",
+  "n": "320",
+  "d": "Comforting, reliable Chinese-American food at fair prices, with a good wonton soup. A few long-time customers feel the quality has slipped.",
+  "note": "Open daily. Opens at noon on Sundays.",
+  "q": "China Caff Merced CA",
+  "pid": "ChIJ1SsAlqdDkYARqlGtBH_71lI"
+ },
+ {
+  "id": "r-newchina",
+  "kind": "rest",
+  "group": "Chinese",
+  "t": "New China Cafe",
+  "area": "Downtown Merced",
+  "cuisine": "Chinese",
+  "price": "$",
+  "rating": "4.2",
+  "n": "387",
+  "d": "A downtown hole-in-the-wall that regulars have loved for years. Honey walnut shrimp, chow fun and combos with an egg roll get praise.",
+  "note": "Closed on Mondays.",
+  "q": "New China Cafe Merced CA",
+  "pid": "ChIJ8ckNHwJDkYAR4wg9_LZb_8A"
+ },
+ {
+  "id": "r-teriyaki",
+  "kind": "rest",
+  "group": "Chinese",
+  "t": "Teriyaki House",
+  "area": "Los Banos",
+  "cuisine": "Chinese and Japanese",
+  "price": "$",
+  "rating": "4.1",
+  "n": "311",
+  "d": "Chinese and Japanese plates with big portions at friendly prices, and the orange chicken is popular. One recent review said the fried rice was not right.",
+  "note": "Closed on Wednesdays.",
+  "q": "Teriyaki House Los Banos CA",
+  "pid": "ChIJH1NLpPF-kYAR-OfZFdPwQDQ"
+ },
+ {
+  "id": "r-mainzer",
+  "kind": "rest",
+  "group": "American",
+  "t": "The Mainzer",
+  "area": "Downtown Merced",
+  "cuisine": "American bar and grill",
+  "price": "$$",
+  "rating": "4.3",
+  "n": "535",
+  "d": "A lively bar and grill with fish tacos, burgers and flatbread. The most common complaint is slow service, so allow extra time.",
+  "note": "On Mondays and Tuesdays it opens at 4 pm.",
+  "q": "The Mainzer Merced CA",
+  "pid": "ChIJe3DMF_9CkYARUctH1eec2Ck"
+ },
+ {
+  "id": "r-table59",
+  "kind": "rest",
+  "group": "American",
+  "t": "Table 59",
+  "area": "Merced",
+  "cuisine": "American",
+  "price": "$$",
+  "rating": "4.2",
+  "n": "293",
+  "d": "Generous portions of pasta and calzones, plus starters like calamari and spinach artichoke dip. Reviews mention good service and a pretty room.",
+  "note": "Closed on Mondays.",
+  "q": "Table 59 Merced CA",
+  "pid": "ChIJS1f46gxDkYARLkWL6jQRStk"
+ },
+ {
+  "id": "r-rainbird",
+  "kind": "rest",
+  "group": "American",
+  "t": "Rainbird",
+  "area": "Downtown Merced",
+  "cuisine": "American and Californian",
+  "price": "$$$",
+  "rating": "4.5",
+  "n": "242",
+  "d": "An upscale spot inside the historic El Capitan Hotel. The steak and salmon get raves, but it is pricey and some reviews mention slow service.",
+  "note": "Open daily for breakfast and lunch until 2 pm, then dinner from 5 pm.",
+  "q": "Rainbird Merced CA",
+  "pid": "ChIJA-ZMAf9CkYARbdtZx803N-Y"
+ },
+ {
+  "id": "r-fiveten",
+  "kind": "rest",
+  "group": "American",
+  "t": "Five Ten Bistro",
+  "area": "Downtown Merced",
+  "cuisine": "American bistro",
+  "price": "$$",
+  "rating": "4.2",
+  "n": "590",
+  "d": "A relaxed bistro with a nice patio. The steak and risotto are praised, though some dishes came out dry and service can be slow when it is short-staffed.",
+  "note": "Closed on Sundays.",
+  "q": "Five Ten Bistro Merced CA",
+  "pid": "ChIJsTK7af5CkYAR4PWX5fGb3m4"
+ },
+ {
+  "id": "r-eddies",
+  "kind": "rest",
+  "group": "American",
+  "t": "Eddie’s Café",
+  "area": "Los Banos",
+  "cuisine": "American breakfast and lunch",
+  "price": "$",
+  "rating": "4.7",
+  "n": "357",
+  "d": "A local diner with Mexican-style dishes, huge cinnamon rolls and French toast. Quick, friendly service. A good stop for the lunch in Los Banos.",
+  "note": "Open daily 7 am to 2 pm.",
+  "q": "Eddie's Cafe Los Banos CA",
+  "pid": "ChIJewy2Pot_kYARjp0_CezPE3w"
+ },
+ {
+  "id": "r-espanas",
+  "kind": "rest",
+  "group": "American",
+  "t": "España’s Southwest Bar and Grill",
+  "area": "Los Banos",
+  "cuisine": "American and Mexican",
+  "price": "$$",
+  "rating": "4.4",
+  "n": "1,583",
+  "d": "A big Southwest and Mexican menu with a pleasant patio. The lobster and several dishes are loved, while a few reviews found the burger dry and takeout cold.",
+  "note": "Open daily from 11 am.",
+  "q": "Espana's Southwest Bar and Grill Los Banos CA",
+  "pid": "ChIJz-xaJfJ-kYAR_J9YWjoSwyc"
+ },
+ {
+  "id": "r-tandoor",
+  "kind": "rest",
+  "group": "Something different",
+  "t": "Tandoor Table",
+  "area": "Downtown Merced",
+  "cuisine": "Indian",
+  "price": "$",
+  "rating": "4.8",
+  "n": "433",
+  "d": "Very highly rated Indian food. Butter chicken, tandoori chicken, naan and mango lassi get praise, and the staff are described as kind.",
+  "note": "Closed on Tuesdays.",
+  "q": "Tandoor Table Merced CA",
+  "pid": "ChIJfVDCCdRDkYARquk7k3ChF7o"
+ },
+ {
+  "id": "x-cook",
+  "kind": "extra",
+  "group": "Or eat in",
+  "t": "Cook ourselves, for example hot pot",
+  "area": "At the Airbnb",
+  "cuisine": "Hot pot or anything we like",
+  "price": "Cheapest",
+  "rating": "",
+  "n": "",
+  "d": "The Airbnb has a full kitchen and a fridge. For hot pot we can bring our own pot, and even the ingredients from 99 Ranch Market or a similar store before we leave. Or we can buy them at a supermarket in Merced the day before.",
+  "note": "",
+  "q": "grocery store Merced CA",
+  "pid": ""
+ },
+ {
+  "id": "x-deli",
+  "kind": "extra",
+  "group": "Or eat in",
+  "t": "Supermarket deli",
+  "area": "Merced",
+  "cuisine": "Ready-made food",
+  "price": "$",
+  "rating": "",
+  "n": "",
+  "d": "Grab prepared food from a supermarket deli, such as rotisserie chicken, sandwiches or salads. Quick and cheap, and easy to eat at the Airbnb or in the car.",
+  "note": "",
+  "q": "supermarket deli Merced CA",
+  "pid": ""
+ }
+];
+var MAXR = 3;
+
+var KEY = "merced-trip-picks-v1";
+var picks = {}, others = {}, userName = "";
+try {
+  var saved = JSON.parse(localStorage.getItem(KEY) || "{}");
+  picks = saved.picks || {}; others = saved.others || {}; userName = saved.name || "";
+} catch (e) { picks = {}; others = {}; userName = ""; }
+function save() { try { localStorage.setItem(KEY, JSON.stringify({ picks: picks, others: others, name: userName })); } catch (e) {} }
+
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+function mapUrl(q, pid) { return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q) + (pid ? "&query_place_id=" + encodeURIComponent(pid) : ""); }
+function ico(id) { return '<svg class="i" aria-hidden="true"><use href="#' + id + '"/></svg>'; }
+
+function renderSlots() {
+  SLOTS.forEach(function (s) {
+    var host = document.querySelector('[data-slot-li="' + s.id + '"]');
+    if (!host) return;
+    var h = '<span class="node" aria-hidden="true">' + ico("i-star") + '</span><div class="body">' +
+      '<div class="time">' + esc(s.when) + '</div>' +
+      '<div class="slot-top"><span class="tag openmark">Open slot</span><span class="count" id="c-' + s.id + '"></span></div>' +
+      '<h4 id="h-' + s.id + '">' + esc(s.head) + '</h4>' +
+      '<p class="note">' + esc(s.note) + '</p><ul class="opts">';
+    s.opts.forEach(function (o) {
+      var on = !!picks[o.id];
+      h += '<li class="optcard' + (on ? " on" : "") + '" id="li-' + o.id + '"><label class="opt"><input type="checkbox" data-id="' + o.id + '"' + (on ? " checked" : "") + '>' +
+        '<span class="box" aria-hidden="true">' + ico("i-check") + '</span>' +
+        '<span class="optbody"><span class="t">' + esc(o.t) + '</span><span class="d">' + esc(o.d) + '</span>' +
+        '<span class="meta"><span class="pill">' + ico("i-car") + 'Drive: ' + esc(o.drive) + '</span><span class="pill">' + ico("i-clock") + esc(o.time) + '</span><span class="pill">' + ico("i-tag") + esc(o.cost) + '</span></span></span></label>' +
+        (o.q ? '<a class="maplink" href="' + esc(mapUrl(o.q, o.pid)) + '" target="_blank" rel="noopener noreferrer">' + ico("i-pin") + '<span>Open in Maps</span></a>' : "") + "</li>";
+    });
+    h += '</ul><div class="other"><label for="o-' + s.id + '">' + ico("i-edit") + 'Somewhere else? Tell us where you’d like to go</label>' +
+      '<input type="text" class="oin" id="o-' + s.id + '" data-slot="' + s.id + '" placeholder="A place, a restaurant, or any idea" value="' + esc(others[s.id] || "") + '"></div></div>';
+    host.innerHTML = h;
+  });
+}
+
+
+function foodCard(f) {
+  var on = !!picks[f.id];
+  var pills = '<span class="pill">' + ico("i-fork") + esc(f.cuisine) + '</span>' +
+    '<span class="pill">' + ico("i-tag") + esc(f.price) + '</span>' +
+    (f.rating ? '<span class="pill">★ ' + esc(f.rating) + ' (' + esc(f.n) + ' reviews)</span>' : '') +
+    '<span class="pill">' + ico("i-pin") + esc(f.area) + '</span>';
+  return '<li class="optcard' + (on ? " on" : "") + '" id="li-' + f.id + '"><label class="opt"><input type="checkbox" data-id="' + f.id + '" data-kind="' + f.kind + '"' + (on ? " checked" : "") + '>' +
+    '<span class="box" aria-hidden="true">' + ico("i-check") + '</span>' +
+    '<span class="optbody"><span class="t">' + esc(f.t) + '</span><span class="d">' + esc(f.d) + '</span>' +
+    (f.note ? '<span class="heads" style="display:block">' + esc(f.note) + '</span>' : "") +
+    '<span class="meta">' + pills + '</span></span></label>' +
+    '<a class="maplink" href="' + esc(mapUrl(f.q, f.pid)) + '" target="_blank" rel="noopener noreferrer">' + ico("i-pin") + '<span>' + (f.pid ? "Open in Maps" : "Find in Maps") + '</span></a></li>';
+}
+
+function renderFood() {
+  var groups = [], seen = {};
+  FOOD.forEach(function (f) { if (!seen[f.group]) { seen[f.group] = true; groups.push(f.group); } });
+  var h = "";
+  groups.forEach(function (g) {
+    var isEat = g === "Or eat in";
+    h += '<h3 class="subhead">' + esc(isEat ? "Or eat in" : g) + (g === "Filipino" ? "" : "") + '</h3><ul class="opts">';
+    FOOD.filter(function (f) { return f.group === g; }).forEach(function (f) { h += foodCard(f); });
+    h += "</ul>";
+  });
+  document.getElementById("food-groups").innerHTML = h;
+  var o = document.getElementById("o-food");
+  if (o) o.value = others.food || "";
+}
+
+function summaryText() {
+  var lines = ["Trip picks from " + (userName.trim() || "me") + ":", ""];
+  SLOTS.forEach(function (s) {
+    var parts = s.opts.filter(function (o) { return picks[o.id]; }).map(function (o) { return o.t; });
+    var other = (others[s.id] || "").trim();
+    if (other) parts.push("Other: " + other);
+    lines.push(s.title + ": " + (parts.length ? parts.join("; ") : "no preference"));
+  });
+  var rests = FOOD.filter(function (f) { return f.kind === "rest" && picks[f.id]; }).map(function (f) { return f.t; });
+  var extras = FOOD.filter(function (f) { return f.kind === "extra" && picks[f.id]; }).map(function (f) { return f.t; });
+  var fo = (others.food || "").trim();
+  lines.push("");
+  lines.push("Restaurants (up to 3): " + (rests.length ? rests.join("; ") : "no preference"));
+  lines.push("Eat in: " + (extras.length ? extras.join("; ") : "no preference"));
+  if (fo) lines.push("Other food idea: " + fo);
+  return lines.join("\n");
+}
+
+function refresh() {
+  var total = 0;
+  SLOTS.forEach(function (s) {
+    var n = s.opts.filter(function (o) { return picks[o.id]; }).length;
+    if ((others[s.id] || "").trim()) n += 1;
+    total += n;
+    var c = document.getElementById("c-" + s.id);
+    if (c) c.textContent = n ? n + " picked" : "";
+    s.opts.forEach(function (o) {
+      var li = document.getElementById("li-" + o.id);
+      if (li) li.className = "optcard" + (picks[o.id] ? " on" : "");
+    });
+  });
+  var rCount = FOOD.filter(function (f) { return f.kind === "rest" && picks[f.id]; }).length;
+  var xCount = FOOD.filter(function (f) { return f.kind === "extra" && picks[f.id]; }).length;
+  total += rCount + xCount + ((others.food || "").trim() ? 1 : 0);
+  var cf = document.getElementById("c-food");
+  if (cf) cf.textContent = rCount + " of " + MAXR + " restaurants picked" + (xCount ? ", plus " + xCount + " eat-in" : "");
+  FOOD.forEach(function (f) {
+    var li = document.getElementById("li-" + f.id);
+    if (!li) return;
+    var off = f.kind === "rest" && rCount >= MAXR && !picks[f.id];
+    li.className = "optcard" + (picks[f.id] ? " on" : "") + (off ? " off" : "");
+    var inp = li.querySelector("input");
+    if (inp) inp.disabled = off;
+  });
+  document.getElementById("barcount").textContent = total ? total + (total === 1 ? " pick" : " picks") : "Nothing picked yet";
+  document.getElementById("summary").value = summaryText();
+}
+
+var plan = document.getElementById("plan");
+plan.addEventListener("input", function (e) {
+  var slot = e.target.getAttribute && e.target.getAttribute("data-slot");
+  if (!slot) return;
+  others[slot] = e.target.value;
+  save(); refresh();
+});
+plan.addEventListener("change", function (e) {
+  var id = e.target.getAttribute && e.target.getAttribute("data-id");
+  if (!id) return;
+  if (e.target.checked) {
+    if (e.target.getAttribute("data-kind") === "rest") {
+      var already = FOOD.filter(function (f) { return f.kind === "rest" && picks[f.id]; }).length;
+      if (already >= MAXR) { e.target.checked = false; refresh(); return; }
+    }
+    picks[id] = true;
+  } else { delete picks[id]; }
+  save(); refresh();
+});
+
+var nameEl = document.getElementById("name");
+nameEl.value = userName;
+nameEl.addEventListener("input", function () { userName = nameEl.value; save(); refresh(); });
+
+var statusEl = document.getElementById("status"), statusTimer = null;
+function say(msg) {
+  statusEl.textContent = msg;
+  clearTimeout(statusTimer);
+  statusTimer = setTimeout(function () { statusEl.textContent = ""; }, 5000);
+}
+
+document.getElementById("copy").addEventListener("click", function () {
+  var ta = document.getElementById("summary"), text = ta.value;
+  function fallback() {
+    try {
+      ta.removeAttribute("readonly"); ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand("copy");
+      ta.setAttribute("readonly", ""); ta.blur();
+      say(ok ? "Copied. Paste it into a message." : "Could not copy automatically. Press and hold the text to copy it.");
+    } catch (e) { say("Could not copy automatically. Press and hold the text to copy it."); }
+  }
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { say("Copied. Paste it into a message."); }, fallback);
+    } else { fallback(); }
+  } catch (e) { fallback(); }
+});
+
+var shareBtn = document.getElementById("share");
+if (navigator.share) {
+  shareBtn.hidden = false;
+  shareBtn.addEventListener("click", function () {
+    navigator.share({ title: "Trip picks", text: document.getElementById("summary").value }).catch(function () {});
+  });
+}
+
+var clearArmed = false, clearTimer = null, clearBtn = document.getElementById("clear");
+clearBtn.addEventListener("click", function () {
+  if (!clearArmed) {
+    clearArmed = true; clearBtn.textContent = "Tap again to clear";
+    clearTimer = setTimeout(function () { clearArmed = false; clearBtn.textContent = "Clear all"; }, 4000);
+    return;
+  }
+  clearTimeout(clearTimer); clearArmed = false; clearBtn.textContent = "Clear all";
+  picks = {}; others = {}; save(); renderSlots(); renderFood(); refresh(); say("Cleared.");
+});
+
+document.getElementById("review").addEventListener("click", function () {
+  var el = document.getElementById("send-h");
+  if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+renderSlots();
+renderFood();
+refresh();
+</script>
+</body>
+</html>
