@@ -164,6 +164,53 @@ textarea { width: 100%; min-height: 200px; padding: 12px 14px; border: 2px solid
 .bar-in { max-width: 640px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .bar-in .n { font-weight: 700; }
 :focus-visible { outline: 3px solid var(--water); outline-offset: 2px; }
+
+/* tabs */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: var(--bg); z-index: 16; }
+.tabs { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 15; background: var(--bg); border-bottom: 1px solid var(--line); }
+.tabs-in { max-width: 640px; margin: 0 auto; display: flex; padding: 0 8px; }
+.tab { flex: 1 1 0; min-height: 56px; padding: 6px 4px 4px; border: 0; border-bottom: 3px solid transparent; background: transparent; color: var(--muted); font: inherit; font-size: 14px; font-weight: 700; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; cursor: pointer; }
+.tab svg { font-size: 22px; }
+.tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+.tabpanel[hidden] { display: none; }
+
+/* map tab */
+.daychips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 12px; }
+.daychip { min-height: 44px; padding: 0 16px; border: 2px solid var(--line-strong); border-radius: 22px; background: transparent; color: var(--ink); font: inherit; font-size: 15px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+.daychip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.mapdot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.mapwrap { overflow-x: auto; border-radius: 20px; border: 1px solid var(--line); background: #E9EEDC; -webkit-overflow-scrolling: touch; }
+svg.map { display: block; width: 100%; min-width: 680px; height: auto; }
+.pinhit { cursor: pointer; }
+.pinhit:focus { outline: none; }
+.pinhit:focus-visible circle.ring { stroke: #1D5A6E; stroke-width: 5; }
+.maphint { margin: 8px 0 0; color: var(--muted); font-size: 14px; }
+.mapinfo { margin-top: 12px; padding: 14px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; min-height: 76px; }
+.mapinfo h3 { font-size: 20px; line-height: 1.25; }
+.mapinfo p { margin: 4px 0 0; font-size: 15px; }
+.mapinfo .when { color: var(--muted); }
+.mapgo { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; margin-top: 12px; border: 2px solid var(--ink); border-radius: 22px; background: var(--ink); color: var(--bg); font-weight: 700; text-decoration: none; }
+.mapstops { list-style: none; margin: 12px 0 0; padding: 0; }
+.mapstop { display: flex; gap: 12px; align-items: flex-start; padding: 14px; margin-bottom: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; cursor: pointer; }
+.mapnum { flex: 0 0 34px; width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: var(--bg); display: flex; align-items: center; justify-content: center; font-weight: 700; }
+.mapstop h3 { font-size: 20px; line-height: 1.25; }
+.mapstop p { margin: 3px 0 0; font-size: 15px; }
+.mapstop .when { color: var(--muted); }
+.maplegs { margin: 12px 0 0; padding: 0; list-style: none; }
+.maplegs li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.maplegs b { white-space: nowrap; }
+.pk b { display: block; font-weight: 700; }
+.pn { display: block; margin-top: 2px; color: var(--muted); font-size: 15px; }
+.packlist li { align-items: center; }
+.moneytotal { margin-top: 14px; padding: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 20px; }
+.moneytotal p { margin: 0; }
+.moneylist { list-style: none; margin: 12px 0 0; padding: 0; }
+.moneylist li { display: flex; justify-content: space-between; gap: 14px; align-items: flex-start; padding: 14px; margin-bottom: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+.moneylist .mt { flex: 1; min-width: 0; }
+.moneylist .mt b { display: block; font-weight: 700; }
+.moneylist .ma { text-align: right; white-space: nowrap; }
+.moneylist .ma b { display: block; font-family: Spectral, Georgia, serif; font-size: 22px; font-weight: 600; line-height: 1.1; }
+.moneylist .ma span { font-size: 13px; color: var(--muted); }
 @media (min-width: 560px) {
   .hero { height: 360px; }
   .hero h1 { font-size: 52px; }
@@ -188,6 +235,10 @@ textarea { width: 100%; min-height: 200px; padding: 12px 14px; border: 2px solid
   <symbol id="i-coat" viewBox="0 0 24 24"><path d="M9 4l3 3 3-3 4 3-1.5 4H17v9H7v-9H6.5L5 7z"/><path d="M12 7v13"/></symbol>
   <symbol id="i-snack" viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7z"/><path d="M8 8c0-2.5 1.8-4 4-4s4 1.5 4 4"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.2-2.8 7.6-7 9.5-4.2-1.9-7-5.3-7-9.5V6z"/><path d="M9 12l2.2 2.2L15 10"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4L3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 9h14v11H5z"/><path d="M9 9V6.5a3 3 0 0 1 6 0V9"/><path d="M5 14h14"/></symbol>
+  <symbol id="i-dollar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.6 9.3c-.6-.8-1.5-1.3-2.6-1.3-1.5 0-2.6.8-2.6 2 0 2.8 5.3 1.3 5.3 4.1 0 1.2-1.2 2.1-2.8 2.1-1.2 0-2.3-.5-2.9-1.4M12 6.4V8M12 16v1.6"/></symbol>
   <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2.4l2.1 10.5h10.2l2-7.5H6.3"/><circle cx="9.5" cy="19" r="1.3"/><circle cx="17" cy="19" r="1.3"/></symbol>
   <symbol id="i-coffee" viewBox="0 0 24 24"><path d="M5 9h11v5.5a4.5 4.5 0 0 1-4.5 4.5h-2A4.5 4.5 0 0 1 5 14.5z"/><path d="M16 10h1.4a2.6 2.6 0 0 1 0 5.2H16M8 3.5v2.5M12 3.5v2.5"/></symbol>
   <symbol id="i-fuel" viewBox="0 0 24 24"><path d="M5 20V5.5A1.5 1.5 0 0 1 6.5 4h6A1.5 1.5 0 0 1 14 5.5V20M4 20h11"/><path d="M14 9h2.2c1 0 1.8.8 1.8 1.8V16a1.5 1.5 0 0 0 3 0V9l-3-3"/><path d="M7.5 8h4"/></symbol>
@@ -252,9 +303,20 @@ textarea { width: 100%; min-height: 200px; padding: 12px 14px; border: 2px solid
   </div></div>
 </header>
 
-<div class="wrap" id="plan">
+<nav class="tabs" aria-label="Sections">
+  <div class="tabs-in" role="tablist">
+    <button class="tab" type="button" role="tab" id="t-plan" data-tab="plan" aria-controls="tab-plan" aria-selected="true"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg>Plan</button>
+    <button class="tab" type="button" role="tab" id="t-map" data-tab="map" aria-controls="tab-map" aria-selected="false" tabindex="-1"><svg class="i" aria-hidden="true"><use href="#i-map"/></svg>Map</button>
+    <button class="tab" type="button" role="tab" id="t-food" data-tab="food" aria-controls="tab-food" aria-selected="false" tabindex="-1"><svg class="i" aria-hidden="true"><use href="#i-fork"/></svg>Food</button>
+    <button class="tab" type="button" role="tab" id="t-bring" data-tab="bring" aria-controls="tab-bring" aria-selected="false" tabindex="-1"><svg class="i" aria-hidden="true"><use href="#i-bag"/></svg>Bring</button>
+    <button class="tab" type="button" role="tab" id="t-money" data-tab="money" aria-controls="tab-money" aria-selected="false" tabindex="-1"><svg class="i" aria-hidden="true"><use href="#i-dollar"/></svg>Money</button>
+  </div>
+</nav>
+
+<div class="wrap" id="trip-app">
+<section class="tabpanel" id="tab-plan" role="tabpanel" aria-labelledby="t-plan">
   <p class="tagline">Elk on the way, sandhill cranes at dawn, a day in Yosemite Valley, and a lot of good food in between.</p>
-  <p class="lede">The big stops are set. Solid circles are the plan, dashed circles are open slots. Tick whatever sounds good in each open slot, or write your own idea, then send me your picks.</p>
+  <p class="lede">The big stops are set. Solid circles are the plan, dashed circles are open slots. Tick whatever sounds good in each open slot, or write your own idea. Pick restaurants in the Food tab, then send me your picks at the bottom of this page.</p>
   <div class="keep"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><p><b>Please save this link.</b>The final itinerary will be updated at this same link once everything is confirmed.</p></div>
 
 
@@ -320,19 +382,6 @@ textarea { width: 100%; min-height: 200px; padding: 12px 14px; border: 2px solid
     </ol>
   </section>
 
-  <h2 class="sec">Where would you like to eat?</h2>
-  <p class="small" style="margin:6px 0 0">We have three meals in Merced: Sunday dinner, Monday lunch and Monday dinner. Lunch in Yosemite on Tuesday is packed deli food from the supermarket, so there is nothing to pick for it. Ratings, prices and review notes come from Google Maps. $ is inexpensive, $$ moderate and $$$ expensive.</p>
-
-  <section class="foodcard" id="food" aria-labelledby="fm-h">
-    <h3 class="cardtitle" id="fm-h">Meals in Merced</h3>
-    <p class="note">Pick up to 3 restaurants, one for each meal. You don’t need to choose which meal, we’ll fit them in where it works. Cooking ourselves and the supermarket deli are extra options, so tick those too if you like.</p>
-    <p class="count" id="c-food"></p>
-    <div id="food-groups"></div>
-    <div class="other"><label for="o-food"><svg class="i" aria-hidden="true"><use href="#i-edit"/></svg>Another restaurant or food idea in Merced? Tell us</label>
-      <input type="text" class="oin" id="o-food" data-slot="food" placeholder="A restaurant or any idea"></div>
-  </section>
-
-
   <h2 class="sec">Good to know</h2>
   <ul class="notes">
     <li><span class="ic"><svg class="i"><use href="#i-fog"/></svg></span><span>Fog is common in the Central Valley in winter. If it is thick, we start later.</span></li>
@@ -359,6 +408,94 @@ textarea { width: 100%; min-height: 200px; padding: 12px 14px; border: 2px solid
     </div>
     <p class="status" id="status" role="status"></p>
   </section>
+</section>
+
+<section class="tabpanel" id="tab-map" role="tabpanel" aria-labelledby="t-map" hidden>
+  <h2 class="sec">Map</h2>
+  <p class="small" style="margin:6px 0 0">The set stops of Dec 20 to 22, drawn as a simple route map. It is not to scale and has no streets, but it works without a signal. Tap a pin for the details, or tap a day to see just that day.</p>
+  <div class="daychips" id="m-chips" role="group" aria-label="Show a day"></div>
+  <div class="mapwrap"><svg class="map" id="m-svg" viewBox="0 0 1000 430" xmlns="http://www.w3.org/2000/svg" aria-label="Route sketch of the trip"></svg></div>
+  <p class="maphint">On a small screen, swipe the map sideways to see all of it. Arrows show which way we drive.</p>
+  <div class="mapinfo" id="m-info" aria-live="polite"><p class="when">Tap a pin to see the details.</p></div>
+  <a class="mapgo" id="m-go" href="#" target="_blank" rel="noopener noreferrer">Open this day in Google Maps</a>
+  <h3 class="subhead" style="margin-top:28px">The stops</h3>
+  <ul class="mapstops" id="m-stops"></ul>
+  <h3 class="subhead" style="margin-top:24px">Drive times</h3>
+  <ul class="maplegs" id="m-legs"></ul>
+</section>
+
+<section class="tabpanel" id="tab-food" role="tabpanel" aria-labelledby="t-food" hidden>
+  <h2 class="sec">Where would you like to eat?</h2>
+  <p class="small" style="margin:6px 0 0">We have three meals in Merced: Sunday dinner, Monday lunch and Monday dinner. Lunch in Yosemite on Tuesday is packed deli food from the supermarket, so there is nothing to pick for it. Ratings, prices and review notes come from Google Maps. $ is inexpensive, $$ moderate and $$$ expensive. When you are done, go back to the Plan tab to send your picks.</p>
+
+  <section class="foodcard" id="food" aria-labelledby="fm-h">
+    <h3 class="cardtitle" id="fm-h">Meals in Merced</h3>
+    <p class="note">Pick up to 3 restaurants, one for each meal. You don’t need to choose which meal, we’ll fit them in where it works. Cooking ourselves and the supermarket deli are extra options, so tick those too if you like.</p>
+    <p class="count" id="c-food"></p>
+    <div id="food-groups"></div>
+    <div class="other"><label for="o-food"><svg class="i" aria-hidden="true"><use href="#i-edit"/></svg>Another restaurant or food idea in Merced? Tell us</label>
+      <input type="text" class="oin" id="o-food" data-slot="food" placeholder="A restaurant or any idea"></div>
+  </section>
+</section>
+
+<section class="tabpanel" id="tab-bring" role="tabpanel" aria-labelledby="t-bring" hidden>
+  <h2 class="sec">What to bring</h2>
+  <p class="small" style="margin:6px 0 0">Two lists: things we bring together, and things everyone packs for themselves.</p>
+
+  <h3 class="subhead">Bring together</h3>
+  <p class="small" style="margin:4px 0 0">One set for the whole group is enough.</p>
+  <ul class="notes packlist">
+    <li><span class="ic"><svg class="i"><use href="#i-check"/></svg></span><span class="pk"><b>Tire chains</b><span class="pn">Must be in the car for Yosemite on Tuesday. Check before we leave that the size fits your tires.</span></span></li>
+    <li><span class="ic"><svg class="i"><use href="#i-check"/></svg></span><span class="pk"><b>Binoculars or a camera with a long lens</b><span class="pn">At least one pair of binoculars. If we need more, you can borrow some from the Hayward Public Library.</span></span></li>
+    <li><span class="ic"><svg class="i"><use href="#i-check"/></svg></span><span class="pk"><b>Power bank, car charger and charging cables</b><span class="pn">The car can charge phones, but it is best to bring your own cable.</span></span></li>
+    <li><span class="ic"><svg class="i"><use href="#i-check"/></svg></span><span class="pk"><b>First-aid kit and common medicines</b><span class="pn">Including motion-sickness medicine, because Highway 140 has a lot of curves.</span></span></li>
+    <li><span class="ic"><svg class="i"><use href="#i-check"/></svg></span><span class="pk"><b>Flashlight or headlamp</b><span class="pn">We leave before sunrise some mornings.</span></span></li>
+    <li><span class="ic"><svg class="i"><use href="#i-check"/></svg></span><span class="pk"><b>Trash bags, tissues and wet wipes</b><span class="pn">For picnics and in the car.</span></span></li>
+    <li><span class="ic"><svg class="i"><use href="#i-check"/></svg></span><span class="pk"><b>Water and snacks</b><span class="pn">The refuges have no food, only simple toilets.</span></span></li>
+    <li><span class="ic"><svg class="i"><use href="#i-check"/></svg></span><span class="pk"><b>Offline maps and screenshots of the plan</b><span class="pn">Signal is weak at the refuges and in the mountains.</span></span></li>
+  </ul>
+
+  <h3 class="subhead">Bring for yourself</h3>
+  <p class="small" style="margin:4px 0 0">Everyone packs their own.</p>
+  <ul class="notes packlist">
+    <li><span class="ic"><svg class="i"><use href="#i-check"/></svg></span><span class="pk"><b>Warm coat, hat, gloves, scarf and thermal underwear</b><span class="pn">Mornings are near freezing, and the Valley only reaches the 40s °F in the daytime.</span></span></li>
+    <li><span class="ic"><svg class="i"><use href="#i-check"/></svg></span><span class="pk"><b>Non-slip shoes</b><span class="pn">Yosemite trails can be icy, and the Bridalveil Fall area is especially slippery.</span></span></li>
+    <li><span class="ic"><svg class="i"><use href="#i-check"/></svg></span><span class="pk"><b>Three days of clothes, pajamas and toiletries</b><span class="pn">Two nights.</span></span></li>
+    <li><span class="ic"><svg class="i"><use href="#i-check"/></svg></span><span class="pk"><b>Personal medicines and glasses</b></span></li>
+    <li><span class="ic"><svg class="i"><use href="#i-check"/></svg></span><span class="pk"><b>Sunglasses and sunscreen</b><span class="pn">Glare from snow and water is strong even in winter.</span></span></li>
+    <li><span class="ic"><svg class="i"><use href="#i-check"/></svg></span><span class="pk"><b>A small backpack</b><span class="pn">For water, snacks and a jacket while we walk around the Valley on Tuesday.</span></span></li>
+    <li><span class="ic"><svg class="i"><use href="#i-check"/></svg></span><span class="pk"><b>Water bottle and personal snacks</b></span></li>
+    <li><span class="ic"><svg class="i"><use href="#i-check"/></svg></span><span class="pk"><b>Phone and charging cable</b></span></li>
+    <li><span class="ic"><svg class="i"><use href="#i-check"/></svg></span><span class="pk"><b>Driver’s license and photo ID</b><span class="pn">Everyone who might drive brings a license, and we check that the car’s insurance covers other drivers.</span></span></li>
+    <li><span class="ic"><svg class="i"><use href="#i-check"/></svg></span><span class="pk"><b>Bank card / cash</b></span></li>
+  </ul>
+</section>
+
+<section class="tabpanel" id="tab-money" role="tabpanel" aria-labelledby="t-money" hidden>
+  <h2 class="sec">Money</h2>
+  <p class="small" style="margin:6px 0 0">What is decided so far. Amounts are for the whole group, and we are tentatively 4 people.</p>
+
+  <div class="moneytotal">
+    <p class="small">Decided so far</p>
+    <p class="price"><b>$276</b><span>about $69 each for 4 people</span></p>
+  </div>
+
+  <h3 class="subhead">Decided</h3>
+  <ul class="moneylist">
+    <li><div class="mt"><b>Lodging</b><span class="pn">Airbnb in Merced, 2 nights, 4 guests. Not booked yet, with free cancellation before Dec 15. The final total is shown when booking.</span></div><div class="ma"><b>$241</b><span>about $60 each</span></div></li>
+    <li><div class="mt"><b>Yosemite entrance</b><span class="pn">Per car, valid for 7 days.</span></div><div class="ma"><b>$35</b><span>about $9 each</span></div></li>
+    <li><div class="mt"><b>Merced National Wildlife Refuge</b><span class="pn">No fee for the driving route and the trails.</span></div><div class="ma"><b>Free</b></div></li>
+    <li><div class="mt"><b>San Luis National Wildlife Refuge</b><span class="pn">No fee for the driving routes and the trails.</span></div><div class="ma"><b>Free</b></div></li>
+  </ul>
+
+  <h3 class="subhead">Not counted yet</h3>
+  <ul class="notes">
+    <li><span class="ic"><svg class="i"><use href="#i-tag"/></svg></span><span>Yosemite: not sure yet whether there is an extra cost for non-US residents. We still need to check the policy again.</span></li>
+    <li><span class="ic"><svg class="i"><use href="#i-fuel"/></svg></span><span>Gas for the drives.</span></li>
+    <li><span class="ic"><svg class="i"><use href="#i-fork"/></svg></span><span>Restaurants and groceries.</span></li>
+    <li><span class="ic"><svg class="i"><use href="#i-star"/></svg></span><span>Anything we pick in the open slots, for example the Castle Air Museum (about $20 each) or Lake Yosemite (about $11 per car).</span></li>
+  </ul>
+</section>
 </div>
 
 <div class="bar" role="region" aria-label="Your picks">
@@ -682,7 +819,7 @@ function refresh() {
   document.getElementById("summary").value = summaryText();
 }
 
-var plan = document.getElementById("plan");
+var plan = document.getElementById("trip-app");
 plan.addEventListener("input", function (e) {
   var slot = e.target.getAttribute && e.target.getAttribute("data-slot");
   if (!slot) return;
@@ -751,13 +888,248 @@ clearBtn.addEventListener("click", function () {
 });
 
 document.getElementById("review").addEventListener("click", function () {
+  showTab("plan");
   var el = document.getElementById("send-h");
   if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" });
 });
 
+
+var TAB_NAMES = ["plan", "map", "food", "bring", "money"];
+function showTab(name, fromHash) {
+  if (TAB_NAMES.indexOf(name) === -1) name = "plan";
+  TAB_NAMES.forEach(function (n) {
+    var on = n === name;
+    var panel = document.getElementById("tab-" + n), tab = document.getElementById("t-" + n);
+    if (panel) panel.hidden = !on;
+    if (tab) { tab.setAttribute("aria-selected", String(on)); tab.tabIndex = on ? 0 : -1; }
+  });
+  if (!fromHash) { try { history.replaceState(null, "", "#" + name); } catch (e) {} }
+  var bar = document.querySelector(".tabs");
+  if (bar && !fromHash) { var top = bar.getBoundingClientRect().top; if (top < 0 || window.scrollY > bar.offsetTop) window.scrollTo(0, Math.max(0, bar.offsetTop - 1)); }
+}
+document.querySelector(".tabs-in").addEventListener("click", function (e) {
+  var b = e.target.closest(".tab");
+  if (b) showTab(b.getAttribute("data-tab"));
+});
+document.querySelector(".tabs-in").addEventListener("keydown", function (e) {
+  if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+  var cur = TAB_NAMES.indexOf(document.activeElement && document.activeElement.getAttribute("data-tab"));
+  if (cur === -1) return;
+  var next = TAB_NAMES[(cur + (e.key === "ArrowRight" ? 1 : TAB_NAMES.length - 1)) % TAB_NAMES.length];
+  showTab(next); document.getElementById("t-" + next).focus(); e.preventDefault();
+});
+window.addEventListener("hashchange", function () { showTab((location.hash || "").replace("#", ""), true); });
+
+(function () {
+
+var KX = 357.14, KY = 449.5, LON0 = -122.25, LAT1 = 37.95;
+function P(lat, lon) { return [(lon - LON0) * KX, (LAT1 - lat) * KY]; }
+
+var DAYS = {
+  all: { label: "All days" },
+  sun: { label: "Sun, Dec 20", color: "#3E6B35" },
+  mon: { label: "Mon, Dec 21", color: "#1D5A6E" },
+  tue: { label: "Tue, Dec 22", color: "#B34A2F" }
+};
+
+var STOPS = [
+  { id: "hay", num: 1, name: "Hayward", days: ["sun", "tue"], lat: 37.6688, lon: -122.0808, lx: -8, ly: -30, anchor: "start", short: "Hayward",
+    when: "Sun 12:30 pm: leave. Tue about 7:30 to 8:30 pm: home.", note: "Start and end of the trip.", q: "Hayward, CA" },
+  { id: "sl", num: 2, name: "San Luis National Wildlife Refuge", days: ["sun"], lat: 37.1751, lon: -120.8025, lx: -26, ly: 7, anchor: "end", short: "San Luis refuge",
+    when: "Sun about 2:50 to 4:20 pm", note: "The tule elk route and the waterfowl route. The visitor center is closed on Sundays, but the driving routes are open.",
+    q: "San Luis National Wildlife Refuge Visitor Center Los Banos CA", pid: "ChIJpSKNawBxkYARtEKe2yvydWs" },
+  { id: "mer", num: 3, name: "Merced (where we stay)", days: ["sun", "mon", "tue"], lat: 37.3022, lon: -120.4830, lx: 26, ly: 7, anchor: "start", short: "Merced (stay)",
+    when: "Sun about 5:35 pm: check in. Mon afternoon and evening: in Merced. Tue about 7:00 am: leave.", note: "Monday’s open slots, like the Castle Air Museum and Lake Yosemite, are all around Merced. Airbnb, not booked yet, and the exact address is sent separately, so this pin is the middle of town.", q: "Merced, CA" },
+  { id: "nwr", num: 4, name: "Merced National Wildlife Refuge", days: ["mon"], lat: 37.1858, lon: -120.6203, lx: 0, ly: 44, anchor: "middle", short: "Merced refuge",
+    when: "Mon 6:35 to about 10:45 am", note: "Cranes and geese lift off at dawn, then we drive the 5-mile loop.",
+    q: "Merced National Wildlife Refuge", pid: "ChIJ0bGNXLNlkYAREHHZOrDQZZc" },
+  { id: "yos", num: 5, name: "Yosemite Valley", days: ["tue"], lat: 37.7489, lon: -119.5878, lx: -26, ly: 7, anchor: "end", short: "Yosemite Valley",
+    when: "Tue about 9:30 am to 2:30 pm", note: "Tunnel View first, then Bridalveil Fall and Lower Yosemite Fall. Entry is $35 per car, and tire chains must be in the car. From the Valley we drive straight home to Hayward.",
+    q: "Yosemite Valley Visitor Center" }
+];
+function S(id) { return STOPS.filter(function (s) { return s.id === id; })[0]; }
+function pt(id) { var s = S(id); return P(s.lat, s.lon); }
+
+// roads drawn as simple lines through a few known towns (a sketch, not a survey)
+var ROUTES = [
+  { day: "sun", label: "about 2 h 20 min", dash: false, off: 0, pts: [P(37.6688,-122.0808), P(37.6819,-121.7680), P(37.7397,-121.4252), P(37.6700,-121.3300), P(37.4716,-121.1297), P(37.1049,-121.0327), P(37.0583,-120.8499), P(37.1751,-120.8025)] },
+  { day: "sun", label: "about 1 h 15 min", dash: false, off: 0, dx: -62, dy: -30, pts: [P(37.1751,-120.8025), P(37.2400,-120.6400), P(37.3022,-120.4830)] },
+  { day: "mon", label: "30 to 35 min each way", dash: false, off: 8, ox: 9, dx: 91, dy: 22, pts: [P(37.3022,-120.4830), P(37.2500,-120.5500), P(37.1858,-120.6203)] },
+  { day: "mon", label: "", dash: false, off: -8, ox: -9, pts: [P(37.1858,-120.6203), P(37.2500,-120.5500), P(37.3022,-120.4830)] },
+  { day: "tue", label: "about 2 to 2.5 h", dash: false, off: 0, dx: 70, dy: 42, pts: [P(37.3022,-120.4830), P(37.2910,-120.3130), P(37.4106,-120.0900), P(37.4849,-119.9663), P(37.6738,-119.7773), P(37.7489,-119.5878)] },
+  { day: "tue", label: "straight home, about 4.5 h", dash: false, off: 8, dx: 0, dy: 22, pts: [P(37.7489,-119.5878), P(37.8000,-120.3000), P(37.7700,-120.9000), P(37.7397,-121.4252), P(37.6819,-121.7680), P(37.6688,-122.0808)] }
+];
+var LEGS = [
+  { day: "sun", text: "Hayward to San Luis refuge", time: "about 2 h 20 min" },
+  { day: "sun", text: "San Luis refuge to Merced", time: "about 1 h 15 min" },
+  { day: "mon", text: "Merced to Merced refuge (each way)", time: "30 to 35 min" },
+  { day: "tue", text: "Merced to Yosemite Valley", time: "about 2 to 2.5 h" },
+  { day: "tue", text: "Yosemite Valley straight home to Hayward", time: "about 4.5 h" }
+];
+var GOOGLE = {
+  all: "https://www.google.com/maps/dir/?api=1&origin=Hayward%2C%20CA&destination=Hayward%2C%20CA&waypoints=San%20Luis%20National%20Wildlife%20Refuge%20Visitor%20Center%2C%20Los%20Banos%2C%20CA%7CMerced%2C%20CA%7CMerced%20National%20Wildlife%20Refuge%7CYosemite%20Valley%20Visitor%20Center&travelmode=driving",
+  sun: "https://www.google.com/maps/dir/?api=1&origin=Hayward%2C%20CA&destination=Merced%2C%20CA&waypoints=San%20Luis%20National%20Wildlife%20Refuge%20Visitor%20Center%2C%20Los%20Banos%2C%20CA&travelmode=driving",
+  mon: "https://www.google.com/maps/dir/?api=1&origin=Merced%2C%20CA&destination=Merced%20National%20Wildlife%20Refuge&travelmode=driving",
+  tue: "https://www.google.com/maps/dir/?api=1&origin=Merced%2C%20CA&destination=Hayward%2C%20CA&waypoints=Yosemite%20Valley%20Visitor%20Center&travelmode=driving"
+};
+
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+function mapsUrl(s) { return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(s.q) + (s.pid ? "&query_place_id=" + encodeURIComponent(s.pid) : ""); }
+var NS = "http://www.w3.org/2000/svg";
+function el(name, attrs, parent) {
+  var e = document.createElementNS(NS, name);
+  for (var k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function pathD(pts) { return pts.map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" "); }
+function midpoint(pts) {
+  var total = 0, i, seg = [];
+  for (i = 1; i < pts.length; i++) { var d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); seg.push(d); total += d; }
+  var half = total / 2, acc = 0;
+  for (i = 0; i < seg.length; i++) {
+    if (acc + seg[i] >= half) { var t = (half - acc) / seg[i]; return [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * t, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * t]; }
+    acc += seg[i];
+  }
+  return pts[0];
+}
+
+function pathLength(pts) {
+  var total = 0;
+  for (var i = 1; i < pts.length; i++) total += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+  return total;
+}
+function pointAt(pts, dist) {
+  var acc = 0;
+  for (var i = 1; i < pts.length; i++) {
+    var dx = pts[i][0] - pts[i - 1][0], dy = pts[i][1] - pts[i - 1][1], seg = Math.hypot(dx, dy);
+    if (acc + seg >= dist) {
+      var t = (dist - acc) / seg;
+      return [pts[i - 1][0] + dx * t, pts[i - 1][1] + dy * t, Math.atan2(dy, dx) * 180 / Math.PI];
+    }
+    acc += seg;
+  }
+  var last = pts.length - 1;
+  return [pts[last][0], pts[last][1], Math.atan2(pts[last][1] - pts[last - 1][1], pts[last][0] - pts[last - 1][0]) * 180 / Math.PI];
+}
+function arrow(parent, x, y, angle, color) {
+  el("polygon", { points: "-9,-8 10,0 -9,8", transform: "translate(" + x.toFixed(1) + "," + y.toFixed(1) + ") rotate(" + angle.toFixed(1) + ")", fill: color, stroke: "#FFFFFF", "stroke-width": 2.5, "stroke-linejoin": "round" }, parent);
+}
+
+var svg = document.getElementById("m-svg");
+
+// ---- land, water and hills (a sketch)
+el("rect", { x: 0, y: 0, width: 1000, height: 430, fill: "#E9EEDC" }, svg);
+el("path", { d: "M780 0 L1000 0 L1000 270 C950 250 900 230 860 195 C815 160 800 90 780 0 Z", fill: "#DAD4C0" }, svg);
+el("path", { d: "M885 0 L1000 0 L1000 150 C945 125 905 70 885 0 Z", fill: "#C9C3AC" }, svg);
+el("path", { d: "M0 250 C120 215 300 285 470 430 L0 430 Z", fill: "#E1DDCB" }, svg);
+el("path", { d: "M0 30 L36 40 C54 75 50 110 40 140 C32 168 20 192 0 212 Z", fill: "#BBD5E3" }, svg);
+function label(txt, x, y, opts) {
+  var t = el("text", { x: x, y: y, "font-size": opts.size || 15, "font-style": "italic", fill: opts.fill || "#6B7468", "text-anchor": opts.anchor || "start", "font-family": "Atkinson Hyperlegible, system-ui, sans-serif" }, svg);
+  t.textContent = txt;
+}
+label("SF Bay", 6, 24, { fill: "#4F7A91", size: 14 });
+label("Central Valley", 600, 128, { size: 17 });
+label("Sierra Nevada", 992, 28, { size: 15, anchor: "end" });
+label("Diablo Range", 90, 392, { size: 15 });
+label("I-580", 196, 103, { size: 13 });
+label("I-5", 446, 300, { size: 13 });
+label("CA-152", 428, 410, { size: 13 });
+label("CA-140", 706, 238, { size: 13 });
+[["Los Banos", 37.0583, -120.8499, 12, 20, "start"], ["Mariposa", 37.4849, -119.9663, -12, 5, "end"]].forEach(function (t) {
+  var p = P(t[1], t[2]);
+  el("circle", { cx: p[0], cy: p[1], r: 4.5, fill: "#fff", stroke: "#6B7468", "stroke-width": 2 }, svg);
+  var tx = el("text", { x: p[0] + t[3], y: p[1] + t[4], "font-size": 13, fill: "#4A5350", "text-anchor": t[5], "font-family": "Atkinson Hyperlegible, system-ui, sans-serif" }, svg);
+  tx.textContent = t[0];
+});
+
+// ---- routes
+var routeGroups = {};
+["sun", "mon", "tue"].forEach(function (d) { routeGroups[d] = el("g", { "data-day": d }, svg); });
+ROUTES.forEach(function (r) {
+  var g = el("g", { transform: "translate(" + (r.ox || 0) + "," + r.off + ")" }, routeGroups[r.day]);
+  el("path", { d: pathD(r.pts), fill: "none", stroke: "#FFFFFF", "stroke-width": 10, "stroke-linecap": "round", "stroke-linejoin": "round", opacity: 0.85 }, g);
+  var line = el("path", { d: pathD(r.pts), fill: "none", stroke: DAYS[r.day].color, "stroke-width": 5, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
+  if (r.dash) line.setAttribute("stroke-dasharray", "12 9");
+  var len = pathLength(r.pts), count = Math.max(1, Math.floor(len / 120));
+  if (r.both) count = Math.max(2, count);
+  for (var k = 0; k < count; k++) {
+    var ap = pointAt(r.pts, (k + 0.5) * len / count);
+    arrow(g, ap[0], ap[1], ap[2] + (r.both && k % 2 ? 180 : 0), DAYS[r.day].color);
+  }
+  if (!r.label) return;
+  var m = midpoint(r.pts), w = r.label.length * 7.2 + 18;
+  m = [m[0] + (r.dx || 0), m[1] + (r.dy || 0)];
+  el("rect", { x: m[0] - w / 2, y: m[1] - 13, width: w, height: 26, rx: 13, fill: "#FFFFFF", stroke: DAYS[r.day].color, "stroke-width": 2 }, g);
+  var t = el("text", { x: m[0], y: m[1] + 5, "font-size": 13, "font-weight": 700, fill: "#17282E", "text-anchor": "middle", "font-family": "Atkinson Hyperlegible, system-ui, sans-serif" }, g);
+  t.textContent = r.label;
+});
+
+// ---- pins
+var pinEls = {};
+STOPS.forEach(function (s) {
+  var p = P(s.lat, s.lon);
+  var g = el("g", { class: "pinhit", tabindex: 0, role: "button", "aria-label": s.name + ", " + s.when, "data-id": s.id }, svg);
+  el("circle", { class: "ring", cx: p[0], cy: p[1], r: 21, fill: "#FFFFFF", stroke: "#17282E", "stroke-width": 3 }, g);
+  el("circle", { cx: p[0], cy: p[1], r: 16, fill: "#17282E" }, g);
+  var n = el("text", { x: p[0], y: p[1] + 6.5, "font-size": 19, "font-weight": 700, fill: "#FFFFFF", "text-anchor": "middle", "font-family": "Atkinson Hyperlegible, system-ui, sans-serif" }, g);
+  n.textContent = s.num;
+  var halo = el("text", { x: p[0] + s.lx, y: p[1] + s.ly, "font-size": 16, "font-weight": 700, fill: "#FFFFFF", stroke: "#FFFFFF", "stroke-width": 5, "stroke-linejoin": "round", "text-anchor": s.anchor, "font-family": "Atkinson Hyperlegible, system-ui, sans-serif" }, g);
+  halo.textContent = s.short;
+  var t = el("text", { x: p[0] + s.lx, y: p[1] + s.ly, "font-size": 16, "font-weight": 700, fill: "#17282E", "text-anchor": s.anchor, "font-family": "Atkinson Hyperlegible, system-ui, sans-serif" }, g);
+  t.textContent = s.short;
+  pinEls[s.id] = g;
+});
+
+// ---- behavior
+var current = "all", selected = null;
+function showInfo(id) {
+  var s = S(id); selected = id;
+  document.getElementById("m-info").innerHTML = "<h3>" + esc(s.num + ". " + s.name) + '</h3><p class="when"><b>' + esc(s.when) + "</b></p><p>" + esc(s.note) + '</p><p><a href="' + esc(mapsUrl(s)) + '" target="_blank" rel="noopener noreferrer">Open in Google Maps</a></p>';
+  STOPS.forEach(function (x) { pinEls[x.id].querySelector("circle.ring").setAttribute("stroke", x.id === id ? "#B34A2F" : "#17282E"); pinEls[x.id].querySelector("circle.ring").setAttribute("stroke-width", x.id === id ? 5 : 3); });
+}
+function show(day) {
+  current = day;
+  Object.keys(routeGroups).forEach(function (d) { routeGroups[d].setAttribute("opacity", day === "all" || day === d ? 1 : 0.12); });
+  STOPS.forEach(function (s) { pinEls[s.id].setAttribute("opacity", day === "all" || s.days.indexOf(day) !== -1 ? 1 : 0.3); });
+  document.getElementById("m-go").href = GOOGLE[day];
+  document.getElementById("m-go").textContent = day === "all" ? "Open the whole trip in Google Maps" : "Open " + DAYS[day].label + " in Google Maps";
+  document.querySelectorAll("#m-chips .daychip").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-day") === day)); });
+  document.querySelectorAll(".mapstop").forEach(function (e) { var s = S(e.getAttribute("data-id")); e.style.display = (day === "all" || s.days.indexOf(day) !== -1) ? "" : "none"; });
+  document.querySelectorAll("#m-legs li").forEach(function (e) { e.style.display = (day === "all" || e.getAttribute("data-day") === day) ? "" : "none"; });
+}
+
+var chips = "";
+Object.keys(DAYS).forEach(function (d) {
+  chips += '<button type="button" class="daychip" data-day="' + d + '" aria-pressed="false">' + (d === "all" ? "" : '<span class="mapdot" style="background:' + DAYS[d].color + '"></span>') + esc(DAYS[d].label) + "</button>";
+});
+document.getElementById("m-chips").innerHTML = chips;
+document.getElementById("m-chips").addEventListener("click", function (e) { var b = e.target.closest(".daychip"); if (b) show(b.getAttribute("data-day")); });
+
+var list = "";
+STOPS.forEach(function (s) {
+  list += '<li class="mapstop" tabindex="0" role="button" data-id="' + s.id + '"><span class="mapnum">' + s.num + '</span><div><h3>' + esc(s.name) + '</h3><p class="when">' + esc(s.when) + "</p><p>" + esc(s.note) + "</p></div></li>";
+});
+document.getElementById("m-stops").innerHTML = list;
+document.getElementById("m-stops").addEventListener("click", function (e) { var li = e.target.closest(".mapstop"); if (li) { showInfo(li.getAttribute("data-id")); document.getElementById("m-svg").scrollIntoView({ behavior: "smooth", block: "center" }); } });
+document.getElementById("m-stops").addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { var li = e.target.closest(".mapstop"); if (li) { e.preventDefault(); showInfo(li.getAttribute("data-id")); } } });
+svg.addEventListener("click", function (e) { var g = e.target.closest && e.target.closest(".pinhit"); if (g) showInfo(g.getAttribute("data-id")); });
+svg.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { var g = e.target.closest && e.target.closest(".pinhit"); if (g) { e.preventDefault(); showInfo(g.getAttribute("data-id")); } } });
+
+var legsHtml = "";
+LEGS.forEach(function (l) {
+  legsHtml += '<li data-day="' + l.day + '"><span><span class="mapdot" style="background:' + DAYS[l.day].color + '"></span> ' + esc(l.text) + "</span><b>" + esc(l.time) + "</b></li>";
+});
+document.getElementById("m-legs").innerHTML = legsHtml;
+
+show("all");
+
+})();
+
 renderSlots();
 renderFood();
 refresh();
+showTab((location.hash || "").replace("#", "") || "plan", true);
 </script>
 </body>
 </html>
